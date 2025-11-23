@@ -16,12 +16,17 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './layout/Layout';
 
 function App() {
+  // Use basename only in production (GitHub Pages)
+  const basename = process.env.NODE_ENV === 'production' 
+    ? '/pet-adoption-frontend' 
+    : '/';
+
   return (
     <AuthProvider>
       <PetsProvider>
         <ApplicationsProvider>
           <UIProvider>
-            <Router basename="/pet-adoption-frontend">
+            <Router basename={basename}>
               <Layout>
                 <Routes>
                   {/* Public Routes */}
