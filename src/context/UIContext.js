@@ -45,9 +45,8 @@ export const UIProvider = ({ children }) => {
   // Auth Modals (Login / Signup)
   // ===========================================
   const openAuthModal = () => {
-    setSignupModalOpen(false); // ensure signup modal is closed
-    setAuthModalOpen(false);   // reset state
-    setAuthModalOpen(true);    // open login
+    setSignupModalOpen(false); // Close signup if open
+    setAuthModalOpen(true);    // Open login
   };
 
   const closeAuthModal = () => {
@@ -55,12 +54,17 @@ export const UIProvider = ({ children }) => {
   };
 
   const openSignupModal = () => {
-    setAuthModalOpen(false);   // ensure login modal is closed
-    setSignupModalOpen(false); // reset state
-    setSignupModalOpen(true);  // open signup
+    setAuthModalOpen(false);   // Close login if open
+    setSignupModalOpen(true);  // Open signup
   };
 
   const closeSignupModal = () => {
+    setSignupModalOpen(false);
+  };
+
+  // Close both modals (useful for when user logs in successfully)
+  const closeAllAuthModals = () => {
+    setAuthModalOpen(false);
     setSignupModalOpen(false);
   };
 
@@ -113,6 +117,7 @@ export const UIProvider = ({ children }) => {
         closeAuthModal,
         openSignupModal,
         closeSignupModal,
+        closeAllAuthModals,
 
         // UI functions
         showToast,

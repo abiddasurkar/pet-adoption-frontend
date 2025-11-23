@@ -17,11 +17,10 @@ export default function AuthModal() {
     });
 
     const { login, signup, isLoading, error, clearError, isLoggedIn, logout } = useContext(AuthContext);
-    const { showToast, authModalOpen, closeAuthModal, openAuthModal, signupModalOpen, closeSignupModal } = useContext(UIContext);
+    const { showToast, authModalOpen, closeAuthModal, openSignupModal, signupModalOpen, closeSignupModal, openAuthModal } = useContext(UIContext);
 
     // Determine if modal should be open and what mode
     const isModalOpen = authModalOpen || signupModalOpen;
-    const shouldBeSignupMode = signupModalOpen;
 
     // Check mobile viewport
     useEffect(() => {
@@ -110,21 +109,18 @@ export default function AuthModal() {
     const validateForm = () => {
         const errors = {};
 
-        // Email validation
         if (!formData.email) {
             errors.email = 'Email is required';
         } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
             errors.email = 'Email is invalid';
         }
 
-        // Password validation
         if (!formData.password) {
             errors.password = 'Password is required';
         } else if (formData.password.length < 6) {
             errors.password = 'Password must be at least 6 characters';
         }
 
-        // Name validation for signup
         if (!isLoginMode) {
             if (!formData.name) {
                 errors.name = 'Full name is required';
@@ -133,7 +129,6 @@ export default function AuthModal() {
             }
         }
 
-        // Phone validation for signup (optional but validate if provided)
         if (!isLoginMode && formData.phone) {
             const phoneDigits = formData.phone.replace(/\D/g, '');
             if (phoneDigits.length !== 10) {
@@ -148,10 +143,8 @@ export default function AuthModal() {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
         
-        // Mark field as touched
         setTouchedFields((prev) => ({ ...prev, [name]: true }));
         
-        // Clear specific field error when user starts typing
         if (formErrors[name]) {
             setFormErrors((prev) => ({ ...prev, [name]: '' }));
         }
@@ -167,7 +160,6 @@ export default function AuthModal() {
         e.preventDefault();
         clearError();
         
-        // Mark all fields as touched to show all errors
         const allFields = isLoginMode 
             ? ['email', 'password']
             : ['name', 'email', 'password', 'phone', 'address'];
@@ -178,11 +170,9 @@ export default function AuthModal() {
         });
         setTouchedFields(touchedAll);
 
-        // Validate entire form
         const errors = validateForm();
         setFormErrors(errors);
 
-        // If there are errors, don't submit
         if (Object.keys(errors).length > 0) {
             showToast('Please fix the errors in the form', 'error');
             return;
@@ -220,12 +210,19 @@ export default function AuthModal() {
         });
         setFormErrors({});
         setTouchedFields({});
-        clearError();
     };
 
     const switchMode = () => {
-        setIsLoginMode(!isLoginMode);
         resetForm();
+        if (isLoginMode) {
+            // Switch from Login to Signup
+            closeAuthModal();
+            openSignupModal();
+        } else {
+            // Switch from Signup to Login
+            closeSignupModal();
+            openAuthModal();
+        }
     };
 
     const handleClose = () => {
@@ -243,26 +240,25 @@ export default function AuthModal() {
         }`;
     };
 
-    // Don't render if user is already logged in or modal is not open
     if (!isModalOpen || isLoggedIn) return null;
 
     return (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-2 sm:p-4">
             <div 
-                className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-gray-100 w-full max-w-md max-h-[90vh] flex flex-col"
+                className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-gray-100 w-full max-w-md max-h-[90vh] flex flex-col relative"
                 onClick={(e) => e.stopPropagation()}
             >
-                {/* Close Button */}
-                <button
-                    onClick={handleClose}
-                    className="absolute top-3 right-3 sm:top-4 sm:right-4 text-gray-400 hover:text-gray-600 transition-colors duration-200 p-1 sm:p-2 z-10 bg-white rounded-full shadow-sm"
-                    aria-label="Close modal"
-                >
-                    <X size={isMobile ? 20 : 24} />
-                </button>
+                {/* Header with Close Button - Fixed at top */}
+                <div className="flex-shrink-0 text-center pt-6 sm:pt-8 pb-4 sm:pb-6 px-4 sm:px-8 border-b border-gray-100 relative">
+                    {/* Close Button - Inside Modal */}
+                    <button
+                        onClick={handleClose}
+                        className="absolute top-4 sm:top-6 right-4 sm:right-6 text-gray-400 hover:text-gray-600 transition-colors duration-200 p-1 sm:p-2 bg-gray-100 hover:bg-gray-200 rounded-full shadow-sm"
+                        aria-label="Close modal"
+                    >
+                        <X size={isMobile ? 20 : 24} />
+                    </button>
 
-                {/* Header - Fixed at top */}
-                <div className="flex-shrink-0 text-center pt-6 sm:pt-8 pb-4 sm:pb-6 px-4 sm:px-8 border-b border-gray-100">
                     <div className="flex justify-center mb-3 sm:mb-4">
                         <div className={`${isMobile ? 'w-12 h-12' : 'w-16 h-16'} bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg`}>
                             {isLoginMode ? (
@@ -292,7 +288,7 @@ export default function AuthModal() {
 
                 {/* Scrollable Form Content */}
                 <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-4">
-                    <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+                    <div className="space-y-3 sm:space-y-4">
                         {/* Name - Only for Signup */}
                         {!isLoginMode && (
                             <div>
@@ -429,7 +425,7 @@ export default function AuthModal() {
                                 </div>
                             </div>
                         )}
-                    </form>
+                    </div>
                 </div>
 
                 {/* Footer - Fixed at bottom */}

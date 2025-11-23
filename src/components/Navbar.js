@@ -9,7 +9,7 @@ export default function Navbar() {
   
   // Use real contexts from your app
   const { user, isLoggedIn, isAdmin, logout } = useContext(AuthContext);
-  const { openAuthModal } = useContext(UIContext);
+  const { openAuthModal, openSignupModal } = useContext(UIContext);
   
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -33,8 +33,13 @@ export default function Navbar() {
     navigate('/');
   };
 
-  const handleOpenAuthModal = () => {
+  const handleOpenLoginModal = () => {
     openAuthModal();
+    setSidebarOpen(false);
+  };
+
+  const handleOpenSignupModal = () => {
+    openSignupModal();
     setSidebarOpen(false);
   };
 
@@ -207,7 +212,7 @@ export default function Navbar() {
               ) : (
                 <div className="flex items-center gap-3">
                   <button 
-                    onClick={handleOpenAuthModal}
+                    onClick={handleOpenLoginModal}
                     className={`flex items-center gap-2 px-6 py-2.5 rounded-2xl font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 ${
                       isScrolled
                         ? 'text-white bg-gradient-to-r from-purple-600 to-indigo-600'
@@ -218,7 +223,7 @@ export default function Navbar() {
                     Sign In
                   </button>
                   <button 
-                    onClick={handleOpenAuthModal}
+                    onClick={handleOpenSignupModal}
                     className={`flex items-center gap-2 px-6 py-2.5 rounded-2xl font-semibold transition-all duration-300 ${
                       isScrolled
                         ? 'text-gray-700 border-2 border-gray-300 hover:border-purple-400 hover:text-purple-600'
@@ -275,9 +280,6 @@ export default function Navbar() {
                 <NavLink to="/" icon={Home} mobile>
                   Home
                 </NavLink>
-                {/* <NavLink to="/pets" icon={Search} mobile>
-                  Browse Pets
-                </NavLink> */}
 
                 {isLoggedIn ? (
                   <>
@@ -298,7 +300,7 @@ export default function Navbar() {
                 ) : (
                   <>
                     <button 
-                      onClick={handleOpenAuthModal}
+                      onClick={handleOpenLoginModal}
                       className="flex items-center gap-3 px-6 py-4 rounded-2xl transition-all duration-500 w-full text-left mx-2 bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-semibold shadow-md hover:shadow-lg border border-purple-300"
                     >
                       <div className="p-2 rounded-xl bg-white/20">
@@ -307,7 +309,7 @@ export default function Navbar() {
                       <span className="font-semibold">Sign In</span>
                     </button>
                     <button 
-                      onClick={handleOpenAuthModal}
+                      onClick={handleOpenSignupModal}
                       className="flex items-center gap-3 px-6 py-4 rounded-2xl transition-all duration-500 w-full text-left mx-2 bg-white/40 backdrop-blur-sm hover:bg-white/60 text-gray-900 font-semibold shadow-md hover:shadow-lg border border-white/60"
                     >
                       <div className="p-2 rounded-xl bg-white/30">
