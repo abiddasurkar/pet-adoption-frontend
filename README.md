@@ -5,6 +5,7 @@ A responsive React app I built for managing pet adoption workflows. It covers th
 - **Live App (GitHub Pages):** https://abiddasurkar.github.io/pet-adoption-frontend/
 - **Backend API (Render):** https://pet-adoption-backend-qw1r.onrender.com
 - **CI/CD:** GitHub Actions runs tests and builds on PRs/pushes to `staging` and `main`, and auto-deploys `main` to `gh-pages`.
+- **Architecture & Ideas:** See [ARCHITECTURE.md](./ARCHITECTURE.md) and [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ---
 
