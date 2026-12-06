@@ -1,3 +1,5 @@
+'use client';
+
 // src/components/FilterSidebar.js
 import React, { useState, useContext } from 'react';
 import { PetsContext } from '../context/PetsContext';

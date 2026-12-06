@@ -2,8 +2,10 @@
 // API CONFIGURATION
 // =============================================
 
+import { API_BASE_URL as CONFIG_API_BASE_URL } from '../../lib/config';
+
 // API Base URL
-export const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+export const API_BASE_URL = CONFIG_API_BASE_URL;
 
 // =============================================
 // API ENDPOINTS

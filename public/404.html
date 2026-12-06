@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting... | PetAdopt</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var base = '/pet-adoption-frontend';
+        var rel = path.indexOf(base) === 0 ? path.slice(base.length) : path;
+        var petMatch = rel.match(/^\/pet\/([^/]+)\/?$/);
+        if (petMatch && petMatch[1]) {
+          window.location.replace(base + '/pet/?id=' + encodeURIComponent(petMatch[1]));
+          return;
+        }
+        window.location.replace(base + '/');
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

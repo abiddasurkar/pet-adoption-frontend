@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useContext, useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { PetsContext } from '../context/PetsContext';
 import { AuthContext } from '../context/AuthContext';
 import { ApplicationsContext } from '../context/ApplicationsContext';
@@ -7,8 +9,9 @@ import { UIContext } from '../context/UIContext';
 import { Heart, MapPin, Calendar, User, ArrowLeft, PawPrint } from 'lucide-react';
 
 export default function PetDetailsPage() {
-  const { id } = useParams();
-  const navigate = useNavigate();
+  const searchParams = useSearchParams();
+  const id = searchParams.get('id');
+  const router = useRouter();
   const { selectedPet, isLoading, fetchPetById } = useContext(PetsContext);
   const { isLoggedIn } = useContext(AuthContext);
   const { applyForAdoption } = useContext(ApplicationsContext);
@@ -16,7 +19,9 @@ export default function PetDetailsPage() {
   const [message, setMessage] = useState('');
 
   useEffect(() => {
-    fetchPetById(id);
+    if (id) {
+      fetchPetById(id);
+    }
   }, [id]);
 
 const handleApplyClick = () => {
@@ -60,7 +65,7 @@ const handleApplyClick = () => {
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Pet Not Found</h2>
           <p className="text-gray-600 mb-6">The pet you're looking for doesn't exist.</p>
           <button
-            onClick={() => navigate('/')}
+            onClick={() => router.push('/')}
             className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-3 rounded-xl hover:from-purple-700 hover:to-indigo-700 transition-all duration-200"
           >
             Back to Home
@@ -75,7 +80,7 @@ const handleApplyClick = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Button */}
         <button
-          onClick={() => navigate('/')}
+          onClick={() => router.push('/')}
           className="flex items-center gap-2 text-gray-600 hover:text-purple-600 mb-6 transition-all duration-200 group"
         >
           <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />

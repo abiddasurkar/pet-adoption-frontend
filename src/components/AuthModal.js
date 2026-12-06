@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useContext, useEffect } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { UIContext } from '../context/UIContext';

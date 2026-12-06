@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useContext, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ApplicationsContext } from '../context/ApplicationsContext';
 import { AuthContext } from '../context/AuthContext';
 import { CheckCircle, Clock, XCircle, Trash2, User, Heart, AlertCircle, Search } from 'lucide-react';
@@ -127,7 +129,7 @@ export default function UserDashboard() {
                 You haven't applied to adopt any pets yet. Start your adoption journey today!
               </p>
               <Link
-                to="/"
+                href="/"
                 className="group flex items-center gap-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-8 py-4 rounded-xl font-semibold hover:from-purple-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
               >
                 <Search size={20} />
@@ -161,7 +163,7 @@ export default function UserDashboard() {
                     <tr key={app._id} className="hover:bg-gray-50 transition-all duration-200 group">
                       <td className="px-6 py-4">
                         <Link
-                          to={`/pet/${app.petId}`}
+                          href={`/pet?id=${app.petId}`}
                           className="group-hover:text-purple-600 transition-colors duration-200"
                         >
                           <div className="font-semibold text-gray-900 text-lg group-hover:text-purple-600 transition-colors">
@@ -224,7 +226,7 @@ export default function UserDashboard() {
             Ready to find your next furry friend?
           </p>
           <Link
-            to="/"
+            href="/"
             className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:from-purple-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl"
           >
             <Search size={20} />

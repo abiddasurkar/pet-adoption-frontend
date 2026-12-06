@@ -1,3 +1,5 @@
+'use client';
+
 import React, { createContext, useState, useCallback } from "react";
 import petsService from "../services/api/petsService";
 import { PAGINATION_DEFAULTS } from "../services/api/constants";
