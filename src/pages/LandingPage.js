@@ -12,8 +12,6 @@ export default function LandingPage() {
   const [isMuted, setIsMuted] = useState(true);
   const [videoLoaded, setVideoLoaded] = useState(false);
   const videoRef = useRef(null);
-  const videoUrlRef = useRef(null);
-  const videoObjectUrlsRef = useRef({});
 
   // Random pet video links from various sources
   const videos = [
@@ -23,70 +21,30 @@ export default function LandingPage() {
     "https://videos.pexels.com/video-files/855029/855029-hd_1920_1080_30fps.mp4"  
   ];
 
-  // Preload and cache videos
+  // Show text for 2 seconds, then transition to video
   useEffect(() => {
-    const preloadVideos = async () => {
-      try {
-        for (let i = 0; i < videos.length; i++) {
-          if (!videoObjectUrlsRef.current[i]) {
-            const response = await fetch(videos[i], {
-              method: 'GET',
-              headers: {
-                'Cache-Control': 'max-age=31536000, public'
-              }
-            });
-            const blob = await response.blob();
-            const objectUrl = URL.createObjectURL(blob);
-            videoObjectUrlsRef.current[i] = objectUrl;
-          }
-        }
-      } catch (err) {
-        console.error('Video preload error:', err);
-        // Fallback to original URLs if caching fails
-        videos.forEach((url, i) => {
-          videoObjectUrlsRef.current[i] = url;
-        });
-      }
-    };
-
-    preloadVideos();
-
-    // Show text for 2 seconds, then transition to video
     const textTimer = setTimeout(() => {
       setShowVideo(true);
     }, 2000);
 
     return () => {
       clearTimeout(textTimer);
-      // Cleanup object URLs on unmount
-      Object.values(videoObjectUrlsRef.current).forEach(url => {
-        if (url.startsWith('blob:')) {
-          URL.revokeObjectURL(url);
-        }
-      });
     };
   }, []);
 
-  useEffect(() => {
-    if (showVideo && videoRef.current) {
-      videoRef.current.play().catch(console.error);
-    }
-  }, [showVideo]);
-
-  // Handle video switching without re-buffering if same video
+  // Load and play video when showVideo or currentVideo changes
   useEffect(() => {
     if (!showVideo || !videoRef.current) return;
 
     const video = videoRef.current;
-    const newVideoUrl = videoObjectUrlsRef.current[currentVideo] || videos[currentVideo];
-    
-    // Only update if source actually changed
-    if (videoUrlRef.current !== newVideoUrl) {
-      videoUrlRef.current = newVideoUrl;
-      video.src = newVideoUrl;
-      video.load();
-      video.play().catch(console.error);
-      setVideoLoaded(false);
+    setVideoLoaded(false);
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch((err) => {
+        if (err?.name !== 'AbortError') {
+          console.error('Video playback error:', err);
+        }
+      });
     }
   }, [currentVideo, showVideo]);
 
@@ -119,13 +77,14 @@ export default function LandingPage() {
           <div className="absolute inset-0 z-0">
             <video
               ref={videoRef}
+              src={videos[currentVideo]}
               className="w-full h-full object-cover"
+              autoPlay
               muted={isMuted}
               onEnded={handleVideoEnd}
               onLoadedData={handleVideoLoad}
               preload="auto"
               playsInline
-              crossOrigin="anonymous"
               controls={false}
             >
               Your browser does not support the video tag.
