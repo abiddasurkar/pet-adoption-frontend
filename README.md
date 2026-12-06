@@ -1,6 +1,10 @@
 # Pet Adoption Management System – Frontend
 
-A responsive React app I built for managing pet adoption workflows. It covers the entire flow—from browsing pets to applying for adoption and an admin panel for managing requests. The app uses React 18, Context API for state management, and Tailwind CSS for styling.
+A responsive React app I built for managing pet adoption workflows. It covers the entire flow—from browsing pets to applying for adoption and an admin panel for managing requests. The app uses React 18, Context API for state management, Google Sign-In (GIS), and Tailwind CSS for styling.
+
+- **Live App (GitHub Pages):** https://abiddasurkar.github.io/pet-adoption-frontend/
+- **Backend API (Render):** https://pet-adoption-backend-qw1r.onrender.com
+- **CI/CD:** GitHub Actions runs tests and builds on PRs/pushes to `staging` and `main`, and auto-deploys `main` to `gh-pages`.
 
 ---
 
