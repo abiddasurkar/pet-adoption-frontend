@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/pet-adoption-frontend/static/css/main.6b420925.css",
-    "main.js": "/pet-adoption-frontend/static/js/main.9d90416b.js",
+    "main.css": "/pet-adoption-frontend/static/css/main.ca194508.css",
+    "main.js": "/pet-adoption-frontend/static/js/main.4bc7faf8.js",
     "index.html": "/pet-adoption-frontend/index.html",
-    "main.6b420925.css.map": "/pet-adoption-frontend/static/css/main.6b420925.css.map",
-    "main.9d90416b.js.map": "/pet-adoption-frontend/static/js/main.9d90416b.js.map"
+    "main.ca194508.css.map": "/pet-adoption-frontend/static/css/main.ca194508.css.map",
+    "main.4bc7faf8.js.map": "/pet-adoption-frontend/static/js/main.4bc7faf8.js.map"
   },
   "entrypoints": [
-    "static/css/main.6b420925.css",
-    "static/js/main.9d90416b.js"
+    "static/css/main.ca194508.css",
+    "static/js/main.4bc7faf8.js"
   ]
 }
