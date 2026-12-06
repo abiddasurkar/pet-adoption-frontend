@@ -2,6 +2,7 @@ import React, { useState, useContext, useEffect } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { UIContext } from '../context/UIContext';
 import { UserPlus, User, Mail, Lock, Phone, MapPin, X, LogIn, AlertCircle } from 'lucide-react';
+import GoogleSignInButton from './GoogleSignInButton';
 
 export default function AuthModal() {
     const [isLoginMode, setIsLoginMode] = useState(true);
@@ -452,6 +453,10 @@ export default function AuthModal() {
                             </span>
                             <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                         </button>
+                        <GoogleSignInButton
+                            text={isLoginMode ? 'signin_with' : 'signup_with'}
+                            onSuccess={handleClose}
+                        />
                     </div>
 
                     {/* Switch Mode */}

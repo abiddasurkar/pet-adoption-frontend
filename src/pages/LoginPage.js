@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { UIContext } from '../context/UIContext';
 import { LogIn, Mail, Lock } from 'lucide-react';
+import GoogleSignInButton from '../components/GoogleSignInButton';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -110,6 +111,11 @@ export default function LoginPage() {
               <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
             </button>
           </form>
+
+          <GoogleSignInButton
+            text="signin_with"
+            onSuccess={() => navigate('/')}
+          />
 
           {/* Signup Link */}
           <div className="text-center mt-8 pt-6 border-t border-gray-100">

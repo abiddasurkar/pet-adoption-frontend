@@ -74,6 +74,18 @@ const authService = {
     }
   },
 
+  // Login or signup with Google ID token
+  googleLogin: async (idToken) => {
+    try {
+      const response = await apiClient.post(API_ENDPOINTS.AUTH.GOOGLE, {
+        idToken,
+      });
+      return response.data;
+    } catch (error) {
+      throw new Error(error.message || ERROR_MESSAGES.LOGIN_FAILED);
+    }
+  },
+
   // Logout user
   logout: async () => {
     try {

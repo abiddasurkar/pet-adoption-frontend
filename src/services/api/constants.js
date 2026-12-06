@@ -14,6 +14,7 @@ export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: '/api/auth/login',
     SIGNUP: '/api/auth/signup',
+    GOOGLE: '/api/auth/google',
     LOGOUT: '/api/auth/logout',
     PROFILE: '/api/auth/profile',
     REFRESH_TOKEN: '/api/auth/refresh',

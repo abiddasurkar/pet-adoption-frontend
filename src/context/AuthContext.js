@@ -74,6 +74,29 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
+    // Google OAuth login function
+    const googleLogin = async (idToken) => {
+        setIsLoading(true);
+        setError(null);
+        try {
+            const { token: newToken, user: userData } = await authService.googleLogin(idToken);
+
+            setToken(newToken);
+            setUser(userData);
+            setIsLoggedIn(true);
+
+            authService.storeAuthData(newToken, userData);
+
+            return { success: true, data: userData };
+        } catch (err) {
+            const errorMsg = err.message;
+            setError(errorMsg);
+            return { success: false, error: errorMsg };
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
     // Logout function
     const logout = async () => {
         try {
@@ -102,6 +125,7 @@ export const AuthProvider = ({ children }) => {
                 clearError,
                 signup,
                 login,
+                googleLogin,
                 logout,
             }}
         >
