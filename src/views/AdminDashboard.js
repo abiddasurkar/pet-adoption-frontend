@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useContext, useEffect, useState, useCallback } from 'react';
 import { ApplicationsContext } from '../context/ApplicationsContext';
 import { PetsContext } from '../context/PetsContext';

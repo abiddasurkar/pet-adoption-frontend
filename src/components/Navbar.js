@@ -1,11 +1,13 @@
+'use client';
+
 import React, { useState, useEffect, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { Menu, X, LogOut, Home, LogIn, UserPlus, PawPrint, Sparkles, Settings, Heart, Search, User } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import { UIContext } from '../context/UIContext';
 
 export default function Navbar() {
-  const navigate = useNavigate();
+  const router = useRouter();
   
   // Use real contexts from your app
   const { user, isLoggedIn, isAdmin, logout } = useContext(AuthContext);
@@ -30,7 +32,7 @@ export default function Navbar() {
     logout();
     setSidebarOpen(false);
     setIsDropdownOpen(false);
-    navigate('/');
+    router.push('/');
   };
 
   const handleOpenLoginModal = () => {
@@ -51,7 +53,7 @@ export default function Navbar() {
     if (requiredRole === 'user' && isVisitor) return null;
 
     const handleClick = () => {
-      navigate(to);
+      router.push(to);
       if (mobile) {
         toggleSidebar();
       }
@@ -97,7 +99,7 @@ export default function Navbar() {
             {/* Logo */}
             <div className="flex items-center">
               <button
-                onClick={() => navigate('/')}
+                onClick={() => router.push('/')}
                 className="relative group"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
@@ -137,7 +139,7 @@ export default function Navbar() {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-3">
               <button 
-                onClick={() => navigate('/')}
+                onClick={() => router.push('/')}
                 className={`px-6 py-2.5 rounded-full font-semibold transition-all duration-500 ${
                 isScrolled 
                   ? 'text-gray-700 hover:text-purple-600 hover:bg-white/80' 
@@ -149,7 +151,7 @@ export default function Navbar() {
                 <>
                   {!isVisitor && (
                     <button 
-                      onClick={() => navigate('/dashboard')}
+                      onClick={() => router.push('/dashboard')}
                       className={`px-6 py-2.5 rounded-full font-semibold transition-all duration-500 ${
                       isScrolled 
                         ? 'text-gray-700 hover:text-purple-600 hover:bg-white/80' 
@@ -160,7 +162,7 @@ export default function Navbar() {
                   )}
                   {isAdmin && (
                     <button 
-                      onClick={() => navigate('/admin')}
+                      onClick={() => router.push('/admin')}
                       className={`px-6 py-2.5 rounded-full font-semibold transition-all duration-500 ${
                       isScrolled 
                         ? 'text-gray-700 hover:text-purple-600 hover:bg-white/80' 

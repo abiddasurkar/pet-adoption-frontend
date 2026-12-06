@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { BASE_PATH } from '../../lib/config';
 import { 
   API_BASE_URL, 
   STORAGE_KEYS,
@@ -32,11 +33,14 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    if (error.response?.status === 401 && typeof window !== 'undefined') {
       // Auto logout if 401 response
       localStorage.removeItem(STORAGE_KEYS.TOKEN);
       localStorage.removeItem(STORAGE_KEYS.USER);
-      window.location.href = '/login';
+      const loginPath = `${BASE_PATH}/login/`;
+      if (!window.location.pathname.endsWith('/login') && !window.location.pathname.endsWith('/login/')) {
+        window.location.href = loginPath;
+      }
     }
     const errorMessage = error.response?.data?.message || ERROR_MESSAGES.DEFAULT;
     return Promise.reject(new Error(errorMessage));
