@@ -29,13 +29,12 @@ jobs:
       - name: Run tests
         env:
           CI: true
-        run: npx react-scripts test --watchAll=false --testMatch="**/src/**/*.test.js"
+        run: npm test -- --passWithNoTests
 
-      - name: Build production bundle
+      - name: Build Next.js static export
         env:
-          CI: false
+          NEXT_PUBLIC_API_URL: ${{ vars.REACT_APP_API_URL || 'https://pet-adoption-backend-qw1r.onrender.com' }}
           REACT_APP_API_URL: ${{ vars.REACT_APP_API_URL || 'https://pet-adoption-backend-qw1r.onrender.com' }}
-          REACT_APP_ENV: production
         run: npm run build
 
       - name: Deploy to GitHub Pages
@@ -43,4 +42,5 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build
+          publish_dir: ./out
+          keep_files: false

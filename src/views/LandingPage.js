@@ -1,4 +1,8 @@
+'use client';
+
 import React, { useContext, useEffect, useState, useRef } from 'react';
+import PetCardSkeleton from '../components/ui/PetCardSkeleton';
+import EmptyState from '../components/ui/EmptyState';
 import { PetsContext } from '../context/PetsContext';
 import PetCard from '../components/PetCard';
 import SearchBar from '../components/SearchBar';
@@ -190,29 +194,17 @@ export default function LandingPage() {
             )}
 
             {isLoading ? (
-              <div className="flex justify-center items-center h-96">
-                <div className="flex flex-col items-center">
-                  <div className="w-16 h-16 border-4 border-purple-600 border-t-transparent rounded-full animate-spin mb-4"></div>
-                  <p className="text-gray-600">Loading pets...</p>
-                </div>
-              </div>
+              <PetCardSkeleton count={6} />
             ) : filteredPets.length === 0 ? (
-              <div className="text-center py-16 bg-white rounded-2xl shadow-sm border border-gray-100">
-                <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-4xl">🐾</span>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">No pets found</h3>
-                <p className="text-gray-600 mb-6">Try adjusting your search filters to see more results.</p>
-                <button 
-                  onClick={() => {
-                    const input = document.querySelector('input[type="search"]');
-                    if (input) input.value = '';
-                  }}
-                  className="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
-                >
-                  Clear Filters
-                </button>
-              </div>
+              <EmptyState
+                title="No pets found"
+                description="Try adjusting your search filters to see more results."
+                actionLabel="Clear Filters"
+                onAction={() => {
+                  const input = document.querySelector('input[type="search"]');
+                  if (input) input.value = '';
+                }}
+              />
             ) : (
               <>
                 {/* Results Count */}

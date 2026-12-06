@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState, useContext } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { AuthContext } from '../context/AuthContext';
 import { UIContext } from '../context/UIContext';
 import { LogIn, Mail, Lock } from 'lucide-react';
@@ -10,7 +13,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const { login, isLoading, error } = useContext(AuthContext);
   const { showToast } = useContext(UIContext);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -18,7 +21,7 @@ export default function LoginPage() {
     
     if (result.success) {
       showToast('Login successful!', 'success');
-      navigate('/');
+      router.push('/');
     } else {
       showToast(result.error, 'error');
     }
@@ -114,7 +117,7 @@ export default function LoginPage() {
 
           <GoogleSignInButton
             text="signin_with"
-            onSuccess={() => navigate('/')}
+            onSuccess={() => router.push('/')}
           />
 
           {/* Signup Link */}
@@ -122,7 +125,7 @@ export default function LoginPage() {
             <p className="text-gray-600">
               Don't have an account?{' '}
               <Link 
-                to="/signup" 
+                href="/signup" 
                 className="font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent hover:from-purple-700 hover:to-indigo-700 transition-all duration-200"
               >
                 Create one now
@@ -133,7 +136,7 @@ export default function LoginPage() {
           {/* Additional Links */}
           <div className="text-center mt-4">
             <Link 
-              to="/" 
+              href="/" 
               className="text-sm text-gray-500 hover:text-purple-600 transition-colors duration-200"
             >
               ← Back to home

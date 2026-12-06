@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState, useContext } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { AuthContext } from '../context/AuthContext';
 import { UIContext } from '../context/UIContext';
 import { UserPlus, User, Mail, Lock, Phone, MapPin, ArrowLeft } from 'lucide-react';
@@ -15,7 +18,7 @@ export default function SignupPage() {
   });
   const { signup, isLoading, error } = useContext(AuthContext);
   const { showToast } = useContext(UIContext);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -34,7 +37,7 @@ export default function SignupPage() {
 
     if (result.success) {
       showToast('Signup successful! Welcome!', 'success');
-      navigate('/');
+      router.push('/');
     } else {
       showToast(result.error, 'error');
     }
@@ -193,7 +196,7 @@ export default function SignupPage() {
 
           <GoogleSignInButton
             text="signup_with"
-            onSuccess={() => navigate('/')}
+            onSuccess={() => router.push('/')}
           />
 
           {/* Login Link */}
@@ -201,7 +204,7 @@ export default function SignupPage() {
             <p className="text-gray-600">
               Already have an account?{' '}
               <Link 
-                to="/login" 
+                href="/login" 
                 className="font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent hover:from-purple-700 hover:to-indigo-700 transition-all duration-200"
               >
                 Sign in here
@@ -212,7 +215,7 @@ export default function SignupPage() {
           {/* Additional Links */}
           <div className="text-center mt-4">
             <Link 
-              to="/" 
+              href="/" 
               className="flex items-center justify-center gap-2 text-sm text-gray-500 hover:text-purple-600 transition-colors duration-200"
             >
               <ArrowLeft size={16} />

@@ -1,10 +1,11 @@
+'use client';
+
 import React, { useContext, useEffect, useRef, useCallback } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { UIContext } from '../context/UIContext';
 
-export const GOOGLE_CLIENT_ID =
-  process.env.REACT_APP_GOOGLE_CLIENT_ID ||
-  '758239824773-8g5ata2g7l1gnaukhmd0qt8eqfc342u3.apps.googleusercontent.com';
+import { GOOGLE_CLIENT_ID } from '../lib/config';
+export { GOOGLE_CLIENT_ID };
 
 export default function GoogleSignInButton({ onSuccess, text = 'continue_with' }) {
   const { googleLogin } = useContext(AuthContext);

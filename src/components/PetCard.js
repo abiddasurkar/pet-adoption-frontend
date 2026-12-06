@@ -1,6 +1,8 @@
+'use client';
+
 // src/components/PetCard.js
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Heart, MapPin } from 'lucide-react';
 
 export default function PetCard({ pet }) {
@@ -57,7 +59,7 @@ export default function PetCard({ pet }) {
   const petTemperament = getTemperamentDisplay();
 
   return (
-    <Link to={`/pet/${pet._id}`}>
+    <Link href={`/pet?id=${pet._id}`}>
       <div className="card bg-white overflow-hidden hover:shadow-xl transition-shadow cursor-pointer h-full">
         {/* Image */}
         <div className="relative h-48 bg-gray-200 overflow-hidden">

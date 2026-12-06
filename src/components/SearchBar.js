@@ -1,3 +1,5 @@
+'use client';
+
 // src/components/SearchBar.js
 import React, { useState, useContext } from 'react';
 import { Search } from 'lucide-react';

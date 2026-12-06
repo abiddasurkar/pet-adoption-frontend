@@ -1,3 +1,5 @@
+'use client';
+
 // src/components/Toast.js
 import React, { useContext } from 'react';
 import { AlertCircle, CheckCircle, InfoIcon, AlertTriangle, X } from 'lucide-react';

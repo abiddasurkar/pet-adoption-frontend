@@ -1,28 +1,36 @@
+'use client';
+
 import React, { useContext, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { AuthContext } from '../context/AuthContext';
 import { UIContext } from '../context/UIContext';
-import { Navigate } from 'react-router-dom';
 
 export default function ProtectedRoute({ children, requiredRole }) {
   const { isLoggedIn, user } = useContext(AuthContext);
   const { openAuthModal } = useContext(UIContext);
+  const router = useRouter();
 
   useEffect(() => {
     if (!isLoggedIn) {
       openAuthModal();
+    } else if (
+      (requiredRole === 'admin' && user?.role !== 'admin') ||
+      (requiredRole === 'user' && user?.role === 'visitor')
+    ) {
+      router.replace('/');
     }
-  }, [isLoggedIn, openAuthModal]);
+  }, [isLoggedIn, user, requiredRole, openAuthModal, router]);
 
   if (!isLoggedIn) {
-    return null; // Don't render children if not logged in
+    return null;
   }
 
   if (requiredRole === 'admin' && user?.role !== 'admin') {
-    return <Navigate to="/" replace />;
+    return null;
   }
 
   if (requiredRole === 'user' && user?.role === 'visitor') {
-    return <Navigate to="/" replace />;
+    return null;
   }
 
   return children;
